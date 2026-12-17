@@ -4,7 +4,7 @@ C++ pricer for defaultable callable corporate bonds under a two-factor model: a 
 
 This is the code companion to my paper:
 
-H. Saber, *A Spectral Galerkin Method for Defaultable Callable Corporate Bonds with Correlated Interest Rates and Credit Intensity*, SSRN working paper, December 2026.
+H. Saber, *A Spectral Galerkin Method for Defaultable Callable Corporate Bonds with Correlated Interest Rates and Credit Intensity*, December 2026.
 
 The project is at an early stage. The folder structure is set up and I'm porting the Python reference implementation used for the paper.
 
