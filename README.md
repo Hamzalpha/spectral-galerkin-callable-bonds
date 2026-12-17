@@ -30,16 +30,15 @@ Under the risk-neutral measure:
 ```math
 \begin{aligned}
 dr_t &= a(b - r_t)\,dt + \sigma_r\,dW^r_t \\
-d\lambda_t &= \kappa(\theta - \lambda_t)\,dt + \sigma_\lambda \sqrt{\lambda_t}\,dW^\lambda_t \\
-d\langle W^r, W^\lambda \rangle_t &= \rho\,dt, \qquad |\rho| < 1
+d\lambda_t &= \kappa(\theta - \lambda_t)\,dt + \sigma_\lambda \sqrt{\lambda_t}\,dW^\lambda_t
 \end{aligned}
 ```
 
-I assume the strict Feller condition $`2\kappa\theta > \sigma_\lambda^2`$, so no boundary condition is needed at $`\lambda = 0`$.
+with $`d\langle W^r, W^\lambda \rangle_t = \rho\,dt`$ and $`|\rho| < 1`$. I assume the strict Feller condition $`2\kappa\theta > \sigma_\lambda^2`$, so no boundary condition is needed at $`\lambda = 0`$.
 
 **The bond**
 
-| | |
+| Term | Specification |
 |---|---|
 | Face value | 1 |
 | Coupons | fixed, $`c_j`$ paid at $`t_j`$, $`j = 1, \dots, J`$ |
@@ -53,8 +52,10 @@ V_t + \mathcal{L}_\rho V - (r + \lambda)V + R\lambda = 0
 ```
 
 ```math
-\mathcal{L}_\rho = a(b - r)\,\partial_r + \tfrac12\sigma_r^2\,\partial_{rr} + \kappa(\theta - \lambda)\,\partial_\lambda + \tfrac12\sigma_\lambda^2\lambda\,\partial_{\lambda\lambda} + \underbrace{\rho\,\sigma_r\sigma_\lambda\sqrt{\lambda}\,\partial_{r\lambda}}_{\text{correlation}}
+\mathcal{L}_\rho = a(b - r)\,\partial_r + \tfrac12\sigma_r^2\,\partial_{rr} + \kappa(\theta - \lambda)\,\partial_\lambda + \tfrac12\sigma_\lambda^2\lambda\,\partial_{\lambda\lambda} + \rho\,\sigma_r\sigma_\lambda\sqrt{\lambda}\,\partial_{r\lambda}
 ```
+
+The last term is the only place the correlation enters.
 
 ## The method
 
@@ -102,12 +103,13 @@ A deterministic shift on each factor fits the market discount and survival curve
 
 The test case from the paper is a 5-year bond with a 5% coupon paid semi-annually, 40% recovery, callable at par at years 2, 3 and 4. The parameters are synthetic, not market data.
 
-| Rate | | Credit | | Correlation | |
-|---|---|---|---|---|---|
-| $`a`$ | 0.15 | $`\kappa`$ | 0.60 | $`\rho`$ | −0.5 |
-| $`b`$ | 0.035 | $`\theta`$ | 0.025 | | |
-| $`\sigma_r`$ | 0.01 | $`\sigma_\lambda`$ | 0.10 | | |
-| $`r_0`$ | 0.03 | $`\lambda_0`$ | 0.02 | | |
+| Rate | Credit |
+|:---:|:---:|
+| $`a = 0.15`$ | $`\kappa = 0.60`$ |
+| $`b = 0.035`$ | $`\theta = 0.025`$ |
+| $`\sigma_r = 0.01`$ | $`\sigma_\lambda = 0.10`$ |
+| $`r_0 = 0.03`$ | $`\lambda_0 = 0.02`$ |
+| **Correlation** | $`\rho = -0.5`$ |
 
 | Method | Price | Difference from spectral |
 |---|---:|---:|
