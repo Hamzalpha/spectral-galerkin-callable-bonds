@@ -11,55 +11,43 @@ The project is at an early stage. The folder structure is set up and I'm porting
 Under the risk-neutral measure:
 
 ```math
-\color{#3B82F6}\begin{aligned}
-dr_t &= a(b - r_t)\,dt + \sigma_r\,dW^r_t \\
-d\lambda_t &= \kappa(\theta - \lambda_t)\,dt + \sigma_\lambda \sqrt{\lambda_t}\,dW^\lambda_t \\
-d\langle W^r, W^\lambda \rangle_t &= {\color{#F59E0B}\rho}\,dt
-\end{aligned}
+dr_t = a(b - r_t)\,dt + \sigma_r\,dW^r_t
 ```
 
-with |ρ| < 1. I assume the strict Feller condition 2κθ > σ_λ², which means no boundary condition is needed at λ = 0.
+```math
+d\lambda_t = \kappa(\theta - \lambda_t)\,dt + \sigma_\lambda \sqrt{\lambda_t}\,dW^\lambda_t
+```
+
+The two Brownian motions have correlation ρ, with |ρ| < 1. I assume the strict Feller condition 2κθ > σ_λ², which means no boundary condition is needed at λ = 0.
 
 The bond has unit face value and pays fixed coupons on a schedule. The issuer can call it on some coupon dates (Bermudan call) at a fixed price. If the issuer defaults, the holder receives a fraction R of par immediately.
 
 Between coupon dates, the pre-default value V satisfies
 
 ```math
-\color{#3B82F6}V_t + \mathcal{L}_0 V + {\color{#F59E0B}\rho\,\sigma_r \sigma_\lambda \sqrt{\lambda}\,\frac{\partial^2 V}{\partial r\,\partial\lambda}} - (r + \lambda) V + R\lambda = 0
+V_t + \mathcal{L}_\rho V - (r + \lambda) V + R\lambda = 0
 ```
 
-where $\mathcal{L}_0$ is the generator without correlation and the orange term is the correlation term.
+where the generator has the mixed term ρ σ_r σ_λ √λ ∂²V/∂r∂λ.
 
 ## How the method works
 
 **Uncorrelated case (ρ = 0).** The pricing operator splits into a rate part and a credit part, and both have known eigenfunctions:
 
-- rate factor: Hermite polynomials with an exponential tilt
-- credit factor: generalised Laguerre polynomials with an exponential tilt
-
-with eigenvalues
-
-```math
-\color{#3B82F6}E^r_m = b - \frac{\sigma_r^2}{2a^2} + m\,a, \qquad E^\lambda_n = \kappa\theta\, q_* + n\,\gamma, \qquad \gamma = \sqrt{\kappa^2 + 2\sigma_\lambda^2}
-```
+- rate factor: Hermite polynomials with an exponential tilt, eigenvalues growing like `m·a`
+- credit factor: generalised Laguerre polynomials with an exponential tilt, eigenvalues growing like `n·γ`, where γ = √(κ² + 2σ_λ²)
 
 Their products give an orthonormal basis for the two-factor problem. Pricing in this basis amounts to exponential decay of each coefficient.
 
 **Correlated case (ρ ≠ 0).** I keep the same basis. The correlation term is no longer diagonal, but it splits as a product of two small matrices: one for the rate derivative (exactly bidiagonal) and one for the credit factor (built with Gauss–Laguerre quadrature). With M modes per factor, the coefficients U (an M × M matrix) evolve as
 
 ```math
-\color{#3B82F6}\frac{dU}{ds} = -E \odot U + {\color{#F59E0B}\rho\,\sigma_r \sigma_\lambda\, D\, U\, C^\top} + G
+\frac{dU}{ds} = -E \odot U + \rho\,\sigma_r \sigma_\lambda\, D U C^\top + G
 ```
 
 so the full M² × M² matrix is never built. The paper proves this scheme is well posed and converges for every |ρ| < 1.
 
-**Call dates.** Pricing runs backwards from maturity. On each interval between dates the ODE above is integrated (DOP853). On a call date the value is
-
-```math
-\color{#3B82F6}V_j = c_j + \min\left(K_j,\; C_j\right)
-```
-
-where $c_j$ is the coupon, $K_j$ the call price and $C_j$ the continuation value, and the result is projected back onto the basis. Payoff, coupon and recovery projections have closed forms; only the call step needs numerical quadrature.
+**Call dates.** Pricing runs backwards from maturity. On each interval between dates the ODE above is integrated (DOP853). On a call date the value becomes `coupon + min(call price, continuation value)` and is projected back onto the basis. Payoff, coupon and recovery projections have closed forms; only the call step needs numerical quadrature.
 
 I avoid diagonalising the correlated matrix to step forward in time. Its eigenvector matrix is badly conditioned: around 10¹² already at M = 16.
 
