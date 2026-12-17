@@ -21,7 +21,7 @@ The code follows my working paper:
 > H. Saber, [*A Spectral Galerkin Method for Defaultable Callable Corporate Bonds with Correlated Interest Rates and Credit Intensity*](Spectral_Galerkin_Callable_Bonds_HS.pdf), working paper, 17 December 2026.
 
 > [!NOTE]
-> The project is at an early stage. The folder structure is set up and I'm porting the Python reference implementation used for the paper.
+> The project is at an early stage.
 
 ## The model
 
