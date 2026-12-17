@@ -149,14 +149,7 @@ The test case from the paper is a 5-year bond with a 5% coupon paid semi-annuall
 | [`calibration/`](calibration) | fitting parameters to rates and CDS quotes |
 | [`tests/`](tests) | analytic checks and regression tests against the numbers above |
 
-## Roadmap and open questions
-
-- [x] Folder structure
-- [ ] Port the Python reference implementation
-- [ ] Regression tests against the reference numbers
-- [ ] Matched-accuracy speed comparison against finite differences, including ADI schemes
-
-Open research questions:
+## Open questions
 
 - Pointwise and Greek convergence across the call boundary, where the value has a kink
 - Showing that the correlated weak solution equals the Feynman–Kac price
