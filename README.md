@@ -21,6 +21,9 @@ The code follows my working paper:
 > H. Saber, [*A Spectral Galerkin Method for Defaultable Callable Corporate Bonds with Correlated Interest Rates and Credit Intensity*](Spectral_Galerkin_Callable_Bonds_HS.pdf), working paper, 17 December 2026.
 
 > [!NOTE]
+> The PDF in this repository contains the first 8 pages. For the full paper or any questions, message me on [LinkedIn](https://www.linkedin.com/in/hamzasaberfin/).
+
+> [!NOTE]
 > The project is at an early stage.
 
 ## The model
